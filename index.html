@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Virtual Learning and Development course site: course log, weekly reflection journal, learner bio and evidence.">
+<meta name="color-scheme" content="light dark">
+<title>CS50P Learning Log</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --ground:#F7F4EE; --surface:#FFFFFF; --ink:#221F1A; --ink-soft:#6A6357;
+    --rule:#E3DCCE; --accent:#A75B17; --accent-soft:#F2E5D3;
+    --serif:"Newsreader",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#17150F; --surface:#201D16; --ink:#EDE7DA; --ink-soft:#A39A88;
+      --rule:#332E24; --accent:#E29B4C; --accent-soft:#3A2D1A;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#17150F; --surface:#201D16; --ink:#EDE7DA; --ink-soft:#A39A88;
+    --rule:#332E24; --accent:#E29B4C; --accent-soft:#3A2D1A;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--ground);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.65}
+  .wrap{max-width:720px;margin:0 auto;padding-inline:20px;padding-block:0 72px}
+  nav.top{position:sticky;top:0;z-index:20;background:var(--ground);border-bottom:1px solid var(--rule)}
+  nav.top .inner{max-width:720px;margin:0 auto;padding-inline:20px;padding-block:10px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+  nav.top a{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;padding:3px 0;border-bottom:1px solid transparent}
+  nav.top a:hover,nav.top a:focus-visible{color:var(--accent);border-bottom-color:var(--accent)}
+  nav.top a.home{color:var(--ink);font-weight:600}
+  header.masthead{padding-block:44px 8px;border-bottom:1px solid var(--rule)}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  h1{font-size:clamp(30px,7vw,44px);line-height:1.12;font-weight:600;margin:0 0 12px;text-wrap:balance}
+  .standfirst{font-size:19px;color:var(--ink-soft);margin:0 0 28px;max-width:60ch}
+  section{padding-block:38px;border-bottom:1px solid var(--rule)}
+  section:last-of-type{border-bottom:none}
+  h2{font-size:26px;font-weight:600;margin:0 0 4px;text-wrap:balance}
+  .section-note{font-family:var(--mono);font-size:12px;color:var(--ink-soft);letter-spacing:.04em;margin:0 0 22px}
+  h3{font-size:19px;font-weight:600;margin:0 0 6px}
+  p{margin:0 0 14px;max-width:65ch}
+  .ledger{display:flex;flex-direction:column;gap:2px;margin:0 0 20px}
+  .row{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule)}
+  .row:first-child{border-top:1px solid var(--rule)}
+  .row .when{font-family:var(--mono);font-size:13px;color:var(--ink-soft);min-width:110px}
+  .row .what{flex:1 1 220px}
+  .chip{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.04em;padding:2px 8px;border-radius:3px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+  .chip.score{background:transparent;border:1px solid var(--rule);color:var(--ink-soft)}
+  .chip.open{background:transparent;border:1px dashed var(--accent);color:var(--accent)}
+  article.entry{background:var(--surface);border-left:3px solid var(--accent);padding:22px 22px 8px;margin:0 0 20px}
+  article.entry.gap{border-left-style:dashed;background:transparent}
+  .entry-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin-bottom:16px}
+  .entry-head .date{font-family:var(--mono);font-size:13px;color:var(--ink-soft)}
+  .q{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:18px 0 6px}
+  .q:first-of-type{margin-top:0}
+  dl.bio{margin:0;display:flex;flex-direction:column;gap:20px}
+  dl.bio dt{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:4px}
+  dl.bio dd{margin:0;max-width:65ch}
+  .evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+  .slot{border:1px dashed var(--rule);padding:16px}
+  .slot h3{font-size:16px;margin-bottom:4px}
+  .slot p{font-size:15px;color:var(--ink-soft);margin:0}
+  .backtop{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;display:inline-block;margin-top:6px}
+  .backtop:hover,.backtop:focus-visible{color:var(--accent)}
+  footer{padding-block:28px;font-family:var(--mono);font-size:12px;color:var(--ink-soft);line-height:1.8}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Sections">
+  <div class="inner">
+    <a class="home" href="#top">Home</a>
+    <a href="#log">Course log</a>
+    <a href="#journal">Journal</a>
+    <a href="#bio">Learner bio</a>
+    <a href="#evidence">Evidence</a>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+  <header class="masthead">
+    <p class="eyebrow">Virtual Learning &amp; Development &middot; 2026 to 2027</p>
+    <h1>Learning to program, starting from zero</h1>
+    <p class="standfirst">I'm Ray, Grade 12. I picked this course because I want to build a trading system one day, and I found out in week two that I can't, not yet, so I'm learning Python properly first.</p>
+  </header>
+
+  <section id="about">
+    <h2>What I'm doing this year</h2>
+    <p class="section-note">45 minutes a week, about 30 sessions, one journal entry each time</p>
+    <p>My project is learning to program from nothing, and quantitative finance is the thing I practise on, so the code always has a reason to exist. I had never written a line of code before this course, and that's the whole starting point.</p>
+    <p>Done, for me, means I can read and write real Python, I've submitted problem sets that actually pass, and I've built one small program that touches real market data. A finished trading strategy isn't this year, that's next year, and saying so early saves me from pretending later.</p>
+    <p>The honest part of this page is the journal. The weeks where I got stuck are the useful ones, and they're all in there.</p>
+  </section>
+
+  <section id="log">
+    <h2>Course log</h2>
+    <p class="section-note">Course, approval, progress, and the one switch</p>
+    <div class="ledger">
+      <div class="row">
+        <span class="when">Week 1 &middot; 4 Sep</span>
+        <span class="what">Course picked: algorithmic trading, using freeCodeCamp and QuantConnect</span>
+        <span class="chip score">100</span>
+      </div>
+      <div class="row">
+        <span class="when">Week 2 &middot; 10 Sep</span>
+        <span class="what"><strong>Switched.</strong> The trading material assumed Python I don't have, so I moved to CS50P, Harvard's Introduction to Programming with Python</span>
+        <span class="chip score">89</span>
+      </div>
+      <div class="row">
+        <span class="when">Week 3 &middot; 14 Sep</span>
+        <span class="what">CS50P week 0, functions and variables, started the problem set</span>
+        <span class="chip open">not scored yet</span>
+      </div>
+      <div class="row">
+        <span class="when">Approval date</span>
+        <span class="what">To confirm with my supervisor, then this line gets the real date</span>
+        <span class="chip open">open</span>
+      </div>
+    </div>
+    <p><strong>Where the course sits now.</strong> CS50P is ten weeks of material and most beginners need well over a hundred hours, so I won't finish it inside 22 hours of class time, and the rubric says completion isn't the point. I'd rather get four weeks in and understand them than rush ten and understand none.</p>
+    <a class="backtop" href="#top">Back to top</a>
+  </section>
+
+  <section id="journal">
+    <h2>Reflection journal</h2>
+    <p class="section-note">One entry per session, four questions, self-scored on the course rubric</p>
+
+    <article class="entry gap">
+      <div class="entry-head">
+        <h3>Week 1</h3>
+        <span class="date">4 September 2026</span>
+        <span class="chip open">entry to write</span>
+      </div>
+      <p>This session was scored 100 but I never wrote the entry up, so it's missing here rather than quietly filled in later. I'll write it from my own notes and post it with the real date on it.</p>
+    </article>
+
+    <article class="entry">
+      <div class="entry-head">
+        <h3>Week 2</h3>
+        <span class="date">10 September 2026</span>
+        <span class="chip score">self-score 89</span>
+      </div>
+      <p class="q">1. What did I work on today?</p>
+      <p>I worked on the freeCodeCamp algorithmic trading course and read the QuantConnect docs, and the plan was to get far enough to build a small trading system that reads market data and follows my own rules.</p>
+      <p class="q">2. What was challenging, and how did I handle it?</p>
+      <p>All of it assumed I already knew Python, it went straight into pandas, API calls and back tests, and I couldn't follow the code on screen, so I re-watched one part twice and copied it line by line, and I still couldn't explain what any line did.</p>
+      <p>So I stopped and checked what these courses expect you to know first, and every one of them wants Python before anything else, and I have never written code, so I can't build a trading system yet, and pretending I can would burn the whole term. I switched to CS50P and started at week 0, and trading is still where I want to end up, just not this year.</p>
+      <p class="q">3. How well did I run my own learning today?</p>
+      <p>I give myself 89. I worked the whole session and I made the call to switch by myself, but I spent most of the time stuck on material that was too hard before I admitted it, so I didn't get far. My teacher's score for the week was also 89, which matches.</p>
+      <p class="q">4. What will I do differently or keep doing next session?</p>
+      <p>Start CS50P at week 0 and finish the first problem set inside the session instead of watching more videos, and from now on I check what a course expects me to know before I give it a whole session.</p>
+    </article>
+
+    <article class="entry">
+      <div class="entry-head">
+        <h3>Week 3</h3>
+        <span class="date">14 September 2026</span>
+        <span class="chip score">self-score 89</span>
+      </div>
+      <p class="q">1. What did I work on today?</p>
+      <p>First session on CS50P after dropping the trading course last week, and I watched the week 0 lecture on functions and variables, then started its problem set.</p>
+      <p class="q">2. What was challenging, and how did I handle it?</p>
+      <p>The videos are the easy part, every lecture comes with its own problem set, so you can't sit and watch, you have to write code that passes the automatic checks before you move on. My first tries failed on inputs I hadn't thought about, like extra spaces and capital letters in the user's answer, and I fixed it by reading the error the checker printed instead of guessing, then testing my own program with the awkward inputs first.</p>
+      <p class="q">3. How well did I run my own learning today?</p>
+      <p>I give myself 89. I stayed on one task the whole session and kept going after the checks failed instead of skipping ahead to the next video, but I didn't finish the problem set, and this entry went up late, which is on me.</p>
+      <p class="q">4. What will I do differently or keep doing next session?</p>
+      <p>Finish the week 0 problem set and get into week 1 in the same session, write the entry the same day instead of days later, and keep reading the checker's error before I change any code.</p>
+    </article>
+    <a class="backtop" href="#top">Back to top</a>
+  </section>
+
+  <section id="bio">
+    <h2>Learner bio</h2>
+    <p class="section-note">Written for Grade 10 students choosing their own course next year</p>
+    <dl class="bio">
+      <div>
+        <dt>Who I am</dt>
+        <dd>Ray, Grade 12.</dd>
+      </div>
+      <div>
+        <dt>What kind of learner I am</dt>
+        <dd>I learn by building something I actually want, and I lose interest fast when a course is just facts I'll never use.</dd>
+      </div>
+      <div>
+        <dt>What I took, and what I switched</dt>
+        <dd>I started with an algorithmic trading course in week 1, dropped it in week 2 because it assumed Python I didn't have, and moved to CS50P, which teaches Python from nothing. Same goal, different starting point.</dd>
+      </div>
+      <div>
+        <dt>What I hoped to get out of it</dt>
+        <dd>I wanted to be able to write a program that logs my own trades and tells me whether I followed my rules, instead of guessing from memory.</dd>
+      </div>
+      <div>
+        <dt>Something I keep coming back to</dt>
+        <dd>The rubric for this course says difficulty isn't penalised, and that changed how I work, because being stuck is now the thing I'm supposed to write down, not hide.</dd>
+      </div>
+      <div>
+        <dt>Advice for Grade 10</dt>
+        <dd>Check what a course assumes you already know before you pick it, and if it turns out to be wrong for you, switch in week two, not week eight. Admitting I picked wrong cost me one session, and staying stubborn would have cost me the year.</dd>
+      </div>
+    </dl>
+    <a class="backtop" href="#top">Back to top</a>
+  </section>
+
+  <section id="evidence">
+    <h2>Evidence</h2>
+    <p class="section-note">Proof that the work happened, added as it exists</p>
+    <p>Nothing here is a screenshot of a video being watched. What goes in this section is code that ran, checks that passed, and mistakes worth keeping.</p>
+    <div class="evidence-grid">
+      <div class="slot">
+        <h3>CS50P week 0</h3>
+        <p>Submitted problem set, with the check50 result showing which tests passed.</p>
+      </div>
+      <div class="slot">
+        <h3>The errors</h3>
+        <p>Screenshots of the failed checks on extra spaces and capital letters, next to the fix.</p>
+      </div>
+      <div class="slot">
+        <h3>Code files</h3>
+        <p>The .py files themselves, so the work can be read and not just seen.</p>
+      </div>
+      <div class="slot">
+        <h3>Gradebook</h3>
+        <p>The CS50 progress page once there are a few weeks of it.</p>
+      </div>
+    </div>
+    <a class="backtop" href="#top">Back to top</a>
+  </section>
+
+  <footer>
+    Virtual Learning &amp; Development, Grade 12, 2026 to 2027.<br>
+    Updated 21 September 2026. Journal entries are posted in the week they happen, or they say that they weren't.
+  </footer>
+</div>
+</body>
+</html>
+
