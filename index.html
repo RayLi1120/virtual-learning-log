@@ -987,7 +987,12 @@ Pseudocode: English-like or human-like formulation and step by step instructions
 (function () {
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var vt = function (fn) { if (document.startViewTransition && !reduce) document.startViewTransition(fn); else fn(); };
+  var vt = function (fn) {
+    if (!document.startViewTransition || reduce || document.visibilityState !== 'visible') { fn(); return; }
+    var done = false, run = function () { if (!done) { done = true; fn(); } };
+    try { document.startViewTransition(run); } catch (e) { run(); }
+    setTimeout(run, 350);
+  };
 
   /* theme */
   var btn = document.querySelector('.theme');
@@ -1035,8 +1040,7 @@ Pseudocode: English-like or human-like formulation and step by step instructions
       var t = texts[i];
       if (j < t.length) {
         var ch = t[j]; live[i].nodeValue += ch; j++;
-        setTimeout(step, ch === '
-' ? 280 : (/[█░]/.test(ch) ? 24 : 24 + Math.random() * 34));
+        setTimeout(step, ch === '\n' ? 280 : (/[█░]/.test(ch) ? 24 : 24 + Math.random() * 34));
       } else { i++; j = 0; step(); }
     };
     var go = function () { if (started) return; started = true; setTimeout(step, 400); };
@@ -1090,10 +1094,10 @@ Pseudocode: English-like or human-like formulation and step by step instructions
       vt(apply);
     });
   });
-  var t; q.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { state.s = q.value; vt(apply); }, 140); });
+  var t; q.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { state.s = q.value; apply(); }, 140); });
   addEventListener('keydown', function (e) {
     if (e.key === '/' && document.activeElement !== q && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); }
-    if (e.key === 'Escape' && document.activeElement === q) { q.value = ''; state.s = ''; vt(apply); q.blur(); }
+    if (e.key === 'Escape' && document.activeElement === q) { q.value = ''; state.s = ''; apply(); q.blur(); }
   });
   var ex = document.getElementById('expand');
   ex.addEventListener('click', function () {
